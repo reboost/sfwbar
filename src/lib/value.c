@@ -3,6 +3,8 @@
  * Copyright 2026- sfwbar maintainers
  */
 
+#include <math.h>
+
 #include "scanner.h"
 #include "util/json.h"
 #include "util/string.h"
@@ -254,6 +256,22 @@ static value_t lib_value_min ( vm_t *vm, value_t p[], gint np )
   return value_new_numeric(MIN(value_get_numeric(p[0]), value_get_numeric(p[1])));
 }
 
+/* natural logarithm; non-positive input returns 0 so that downstream
+ * expressions (e.g. chart levels) stay well defined */
+static value_t lib_value_log ( vm_t *vm, value_t p[], gint np )
+{
+  gdouble x;
+
+  vm_param_check_np(vm, np, 1, "log");
+  vm_param_check_numeric(vm, p, 0, "log");
+
+  x = value_get_numeric(p[0]);
+  if(x <= 0)
+    return value_new_numeric(0);
+
+  return value_new_numeric(log(x));
+}
+
 static value_t lib_value_val ( vm_t *vm, value_t p[], gint np )
 {
   vm_param_check_np(vm, np, 1, "val");
@@ -430,6 +448,7 @@ void lib_value_init ( void )
   vm_func_add("arraylookup", lib_value_array_lookup, TRUE, TRUE);
   vm_func_add("max", lib_value_max, TRUE, TRUE);
   vm_func_add("min", lib_value_min, TRUE, TRUE);
+  vm_func_add("log", lib_value_log, TRUE, TRUE);
   vm_func_add("val", lib_value_val, TRUE, TRUE);
   vm_func_add("str", lib_value_str, TRUE, TRUE);
   vm_func_add("upper", lib_value_upper, TRUE, TRUE);

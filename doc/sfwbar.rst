@@ -984,6 +984,16 @@ Min(<number>, <number>)
 Max(<number>, <number>)
   Return a larger of the two numbers.
 
+Log(<number>)
+  Return the natural logarithm of a number. Input <= 0 returns 0.
+  Returns <numeric>.
+
+Now()
+  Return the current monotonic time in milliseconds. Non-deterministic:
+  expressions calling it are re-evaluated on every poll, which makes it
+  suitable for time-based effects such as blinking indicators.
+  Returns <numeric>.
+
 Mid(<string>, <numeric>, <numeric>)
   Extract a substring from a string, the first parameter is the string to extract
   the substring from, second and third parameters are the first and last

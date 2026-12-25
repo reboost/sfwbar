@@ -62,15 +62,18 @@ static gboolean chart_draw ( GtkWidget *self, cairo_t *cr )
 
   len = g_queue_get_length(priv->data);
 
+  gint dir = base_widget_get_direction(gtk_widget_get_parent(self));
+  gdouble sign = (dir == GTK_POS_BOTTOM) ? 1.0 : -1.0;
+
   x_offset = width + extents.left - len + 0.5;
-  y_offset = height + extents.top + 0.5;
+  y_offset = (dir == GTK_POS_BOTTOM) ? (extents.top + 0.5) : (height + extents.top + 0.5);
 
   gtk_style_context_get_color(context, flags, &fg);
   cairo_set_source_rgba(cr, fg.red, fg.green, fg.blue, fg.alpha);
   cairo_set_line_width(cr, 1);
   cairo_move_to(cr, x_offset, y_offset);
   for(i=0; i<len; i++)
-    cairo_line_to(cr, x_offset + i, y_offset -
+    cairo_line_to(cr, x_offset + i, y_offset + sign *
         height * *(gdouble *)g_queue_peek_nth(priv->data, i));
   cairo_line_to(cr, x_offset + len - 1, y_offset);
   cairo_close_path(cr);

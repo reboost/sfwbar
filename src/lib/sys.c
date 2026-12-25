@@ -43,6 +43,14 @@ static value_t lib_sys_time ( vm_t *vm, value_t p[], gint np )
   return value_take_string(str);
 }
 
+/* monotonic time in milliseconds; non-deterministic by design, so
+ * expressions calling it are re-evaluated on every poll (blinking
+ * indicators, animations, ...) */
+static value_t lib_sys_now ( vm_t *vm, value_t p[], gint np )
+{
+  return value_new_numeric(g_get_monotonic_time() / 1000);
+}
+
 /* query current locale */
 static value_t lib_sys_getlocale ( vm_t *vm, value_t p[], gint np )
 {
@@ -206,6 +214,7 @@ static value_t lib_sys_get_term ( vm_t *vm, value_t p[], gint np )
 void lib_sys_init ( void )
 {
   vm_func_add("time", lib_sys_time, FALSE, TRUE);
+  vm_func_add("now", lib_sys_now, FALSE, TRUE);
   vm_func_add("getlocale", lib_sys_getlocale, FALSE, FALSE);
   vm_func_add("disk", lib_sys_disk, FALSE, TRUE);
   vm_func_add("gt", lib_sys_gettext, TRUE, TRUE);

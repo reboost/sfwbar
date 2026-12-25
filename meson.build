@@ -2,6 +2,7 @@ project('sfwbar','c')
 cc = meson.get_compiler('c')
 fs = import('fs')
 lbrt = cc.find_library('rt', required: false)
+lmar = cc.find_library('m', required: false)
 gtk3 = dependency('gtk+-3.0')
 glib = dependency('glib-2.0', version: '>=2.68')
 ggio = dependency('gio-2.0')
@@ -151,7 +152,7 @@ libsrc = [
     'src/util/json.c',
     'src/util/string.c',
     wayland_targets ]
-deps = [gtk3, glib, gio_unix, gmod, glsh, wayl, json, lbrt ]
+deps = [gtk3, glib, gio_unix, gmod, glsh, wayl, json, lbrt, lmar ]
 doc_list = [ 'sfwbar' ]
 
 subdir('po')
